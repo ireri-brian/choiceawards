@@ -43,7 +43,13 @@ export default function NomineeCard({ nominee, onVote }) {
                 letterSpacing: '0.5px',
               }}
             >
-              Rank #{rank}
+              {isVotingClosed && rank <= 3
+                ? rank === 1
+                  ? 'Winner'
+                  : rank === 2
+                    ? '1st Runner-up'
+                    : '2nd Runner-up'
+                : `Rank #${rank}`}
             </span>
           )}
         </div>
@@ -56,20 +62,16 @@ export default function NomineeCard({ nominee, onVote }) {
               : ''}
           </p>
 
-          <div className="nominee-card-points">
-            <div>
-              <span className="points-label">{isVotingClosed ? 'Tally Status' : 'Points'}</span>
-            </div>
-            {isVotingClosed ? (
-              <span className="points-hidden-badge" title="Point counts are hidden while final tallies are audited">
-                <Lock size={12} className="inline-icon" /> Locked
-              </span>
-            ) : (
+          {!isVotingClosed && (
+            <div className="nominee-card-points">
+              <div>
+                <span className="points-label">Points</span>
+              </div>
               <span className="points-value">
                 {(nominee.total_points || 0).toLocaleString()}
               </span>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </Link>
 

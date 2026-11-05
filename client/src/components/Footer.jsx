@@ -52,7 +52,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/results">Live Results & Tallies</Link>
+                <Link to="/results">Results &amp; Winners</Link>
               </li>
               <li>
                 <Link to="/nominate">Submit a Nomination</Link>

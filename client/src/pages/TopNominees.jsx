@@ -1,64 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import apiClient from '../api/client';
-import { Trophy, Medal, Star, User, Award, ChevronRight, Lock, MapPin, ShieldCheck, Calendar, Sparkles } from 'lucide-react';
+import { Medal, User, Award, ChevronRight, Lock, MapPin, ShieldCheck, Calendar, Sparkles, Trophy } from 'lucide-react';
 import { useVotingStatus } from '../utils/votingDeadline';
-
-const POSITION_LABELS = ['1st Place', '2nd Place', '3rd Place'];
-const POSITION_COLORS = [
-  { border: '#D4A017', cardClass: 'podium-gold', badgeBg: '#D4A017', badgeColor: '#1A1A1A' },
-  { border: '#78909C', cardClass: 'podium-silver', badgeBg: '#64748B', badgeColor: '#FFFFFF' },
-  { border: '#CD7F32', cardClass: 'podium-bronze', badgeBg: '#CD7F32', badgeColor: '#FFFFFF' },
-];
-
-function PodiumCard({ nominee, rank, isVotingClosed }) {
-  const scheme = POSITION_COLORS[rank] ?? POSITION_COLORS[2];
-  return (
-    <Link
-      to={`/nominees/${nominee.id}`}
-      className={`top-nominees-podium-card ${scheme.cardClass}`}
-      id={`podium-nominee-${nominee.id}`}
-    >
-      <div
-        className="podium-rank-badge"
-        style={{ background: scheme.badgeBg, color: scheme.badgeColor }}
-      >
-        {rank === 0 ? <Trophy size={14} /> : rank === 1 ? <Medal size={14} /> : <Star size={14} />}
-        <span>{POSITION_LABELS[rank]}</span>
-      </div>
-
-      <div className="podium-avatar" style={{ borderColor: scheme.border }}>
-        {nominee.photo_url ? (
-          <img src={nominee.photo_url} alt={nominee.name} className="podium-img" />
-        ) : (
-          <div className="podium-avatar-placeholder">
-            <User size={36} />
-          </div>
-        )}
-      </div>
-
-      <h3 className="podium-name">{nominee.name}</h3>
-
-      {nominee.categories?.name && (
-        <span className="podium-category-tag">{nominee.categories.name}</span>
-      )}
-
-      <div className="podium-points-pill">
-        {isVotingClosed ? (
-          <>
-            <Lock size={13} />
-            <span>Points Sealed</span>
-          </>
-        ) : (
-          <>
-            <Trophy size={14} />
-            <span>{(nominee.total_points ?? 0).toLocaleString()} pts</span>
-          </>
-        )}
-      </div>
-    </Link>
-  );
-}
+import WinnersPodium from '../components/WinnersPodium';
 
 function NomineeRow({ nominee, rank, isVotingClosed }) {
   return (
@@ -133,17 +78,16 @@ export default function TopNominees() {
     <div className="top-nominees-page" id="top-nominees-page">
       <div className="top-nominees-header">
         <div className="container">
-          {/* Verification & Freedom Hall Ribbon */}
+          {/* Certified Results & Freedom Hall Ribbon */}
           <div className="category-ceremony-strip" style={{ marginBottom: '1.25rem' }}>
             <div className="category-ceremony-strip-left">
-              <span className="ceremony-pulse-dot" />
               <ShieldCheck size={16} style={{ color: 'var(--color-primary, #1B5E20)' }} />
-              <span>Vote Verification In Progress</span>
+              <span>Results Certified</span>
             </div>
             <div className="category-ceremony-strip-right">
               <MapPin size={15} style={{ color: 'var(--color-accent, #D4A017)' }} />
               <span>
-                Award Ceremony: <strong>Freedom Hall</strong> &bull; <em>Dates yet to be communicated</em>
+                Award Ceremony: <strong>DeKUT Freedom Hall</strong> &bull; 5th, 02:00 PM Onwards &bull; Dress Code: Smart Casual
               </span>
             </div>
           </div>
@@ -153,7 +97,7 @@ export default function TopNominees() {
             <div>
               <h1>Top Nominees &amp; Leaderboard</h1>
               <p className="top-nominees-subtitle">
-                Voting has concluded &bull; Verification is actively ongoing &bull; Grand Ceremony at Freedom Hall
+                Voting has concluded &bull; Results certified &bull; Grand Ceremony at Freedom Hall
               </p>
             </div>
           </div>
@@ -173,17 +117,20 @@ export default function TopNominees() {
             <div className="ceremony-empty-icon-wrap">
               <ShieldCheck size={42} style={{ color: 'var(--color-accent, #D4A017)' }} />
             </div>
-            <h3>Vote Verification &amp; Ballot Audit In Progress</h3>
+            <h3>Winners Certified &bull; Ceremony Awaits</h3>
             <p style={{ maxWidth: '560px', margin: '0.75rem auto 1.5rem', lineHeight: 1.6 }}>
-              All submitted votes and candidate standings across all 26 categories are currently being audited and verified by the DeKUTSO Committee. 
-              The final certified winners will be crowned live at <strong>Freedom Hall</strong>.
+              All votes have been verified and the final winners across all 26 categories have been certified by the DeKUTSO Committee.
+              Champions will be crowned live at <strong>Freedom Hall</strong>.
             </p>
             <div className="ceremony-tag-group">
               <span className="ceremony-info-chip">
                 <MapPin size={14} /> Freedom Hall (DeKUT)
               </span>
               <span className="ceremony-info-chip">
-                <Calendar size={14} /> Dates Yet To Be Communicated
+                <Calendar size={14} /> 5th &bull; 02:00 PM Onwards
+              </span>
+              <span className="ceremony-info-chip">
+                <Sparkles size={14} /> Dress Code: Smart Casual
               </span>
             </div>
             <div style={{ marginTop: '1.75rem' }}>
@@ -196,25 +143,13 @@ export default function TopNominees() {
 
         {!loading && !error && nominees.length > 0 && (
           <>
-            {podium.length > 0 && (
-              <section className="top-nominees-podium-section">
-                <h2 className="section-label">
-                  <Trophy size={18} /> Podium
-                </h2>
-                <div className="top-nominees-podium-grid">
-                  {podium.map((nom, i) => (
-                    <PodiumCard
-                      key={nom.id}
-                      nominee={nom}
-                      rank={i}
-                      isVotingClosed={isVotingClosed}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
+            <WinnersPodium
+              nominees={podium}
+              isVotingClosed={isVotingClosed}
+              title={isVotingClosed ? 'Category Winner' : 'Podium'}
+            />
 
-            {rest.length > 0 && (
+            {!isVotingClosed && rest.length > 0 && (
               <section className="top-nominees-list-section">
                 <h2 className="section-label">
                   <Medal size={18} /> Full Rankings

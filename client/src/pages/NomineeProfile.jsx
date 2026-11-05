@@ -229,7 +229,7 @@ export default function NomineeProfile() {
                   )}
                 </span>
                 <span style={{ fontSize: '0.8rem', opacity: 0.7 }}>
-                  {isVotingClosed ? 'official audit' : 'points'}
+                  {isVotingClosed ? 'tallies confidential' : 'points'}
                 </span>
               </div>
             </div>

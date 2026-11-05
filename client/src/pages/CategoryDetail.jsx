@@ -4,6 +4,7 @@ import { ArrowLeft, Lock, MapPin, ShieldCheck, Calendar, Trophy, Award } from 'l
 import apiClient from '../api/client';
 import NomineeCard from '../components/NomineeCard';
 import LeaderboardTable from '../components/LeaderboardTable';
+import WinnersPodium from '../components/WinnersPodium';
 import VoteModal from '../components/VoteModal';
 import { useVotingStatus } from '../utils/votingDeadline';
 import { FALLBACK_CATEGORIES } from '../utils/fallbackCategories';
@@ -108,17 +109,16 @@ export default function CategoryDetail() {
           <ArrowLeft size={16} /> Back to Home
         </Link>
 
-        {/* Verification & Freedom Hall Ribbon */}
+        {/* Certified Results & Freedom Hall Ribbon */}
         <div className="category-ceremony-strip" style={{ marginBottom: '1.25rem' }}>
           <div className="category-ceremony-strip-left">
-            <span className="ceremony-pulse-dot" />
             <ShieldCheck size={16} style={{ color: 'var(--color-primary, #1B5E20)' }} />
-            <span>Vote Verification In Progress</span>
+            <span>Results Certified</span>
           </div>
           <div className="category-ceremony-strip-right">
             <MapPin size={15} style={{ color: 'var(--color-accent, #D4A017)' }} />
             <span>
-              Award Ceremony: <strong>Freedom Hall</strong> &bull; <em>Dates yet to be communicated</em>
+              Award Ceremony: <strong>DeKUT Freedom Hall</strong> &bull; 5th, 02:00 PM Onwards &bull; Dress Code: Smart Casual
             </span>
           </div>
         </div>
@@ -177,63 +177,79 @@ export default function CategoryDetail() {
             <ShieldCheck size={20} style={{ color: 'var(--color-gold)', flexShrink: 0 }} />
             <div>
               <strong style={{ color: 'var(--color-gold)', display: 'block' }}>
-                Vote Verification Ongoing &bull; Gala Ceremony at Freedom Hall
+                Results Certified &bull; Gala Ceremony at Freedom Hall
               </strong>
               <span style={{ fontSize: '0.88rem', opacity: 0.85 }}>
-                Voting for <strong>{category.name}</strong> has concluded. Votes are undergoing official verification by the DeKUTSO Committee. 
-                Winners will be presented live at <strong>Freedom Hall</strong> (dates yet to be communicated).
+                Voting for <strong>{category.name}</strong> has concluded. Results have been verified and certified by the DeKUTSO Committee.
+                Winners will be presented live at <strong>DeKUT Freedom Hall</strong> on the 5th from 02:00 PM onwards (Dress Code: Smart Casual).
               </span>
             </div>
           </div>
         )}
 
-        {/* View Toggle */}
-        <div
-          style={{
-            display: 'flex',
-            gap: 'var(--space-sm)',
-            marginBottom: 'var(--space-xl)',
-          }}
-        >
-          <button
-            className={`btn btn-sm ${view === 'leaderboard' ? 'btn-primary' : 'btn-outline'}`}
-            onClick={() => setView('leaderboard')}
-          >
-            Leaderboard
-          </button>
-          <button
-            className={`btn btn-sm ${view === 'grid' ? 'btn-primary' : 'btn-outline'}`}
-            onClick={() => setView('grid')}
-          >
-            Grid View
-          </button>
-        </div>
-
-        {view === 'leaderboard' ? (
-          <LeaderboardTable
+        {isVotingClosed && rankedNominees.length > 0 && (
+          <WinnersPodium
             nominees={rankedNominees}
-            categoryName={category.name}
-            onVote={isVotingClosed ? null : (nominee) => setVotingFor(nominee)}
+            isVotingClosed={isVotingClosed}
+            title={`${category.name} Winner`}
           />
-        ) : (
-          nominees.length > 0 ? (
-            <div className="nominees-grid">
-              {rankedNominees.map((n) => (
-                <NomineeCard
-                  key={n.id}
-                  nominee={n}
-                  onVote={isVotingClosed ? null : (nominee) => setVotingFor(nominee)}
-                />
-              ))}
+        )}
+
+        {isVotingClosed && rankedNominees.length === 0 && (
+          <LeaderboardTable nominees={[]} categoryName={category.name} />
+        )}
+
+        {!isVotingClosed && (
+          <>
+            {/* View Toggle */}
+            <div
+              style={{
+                display: 'flex',
+                gap: 'var(--space-sm)',
+                marginBottom: 'var(--space-xl)',
+              }}
+            >
+              <button
+                className={`btn btn-sm ${view === 'leaderboard' ? 'btn-primary' : 'btn-outline'}`}
+                onClick={() => setView('leaderboard')}
+              >
+                Leaderboard
+              </button>
+              <button
+                className={`btn btn-sm ${view === 'grid' ? 'btn-primary' : 'btn-outline'}`}
+                onClick={() => setView('grid')}
+              >
+                Grid View
+              </button>
             </div>
-          ) : (
-            <div className="empty-state">
-              <p>No approved nominees in this category yet.</p>
-              <Link to="/nominate" className="btn btn-gold" style={{ marginTop: 'var(--space-lg)' }}>
-                Nominate Someone
-              </Link>
-            </div>
-          )
+
+            {view === 'leaderboard' ? (
+              <LeaderboardTable
+                nominees={rankedNominees}
+                categoryName={category.name}
+                onVote={(nominee) => setVotingFor(nominee)}
+              />
+            ) : (
+              nominees.length > 0 ? (
+                <div className="nominees-grid">
+                  {rankedNominees.map((n) => (
+                    <NomineeCard
+                      key={n.id}
+                      nominee={n}
+                      onVote={(nominee) => setVotingFor(nominee)}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <p>No approved nominees in this category yet.</p>
+                  <Link to="/nominate" className="btn btn-gold" style={{ marginTop: 'var(--space-lg)' }}>
+                    Nominate Someone
+                  </Link>
+                </div>
+              )
+            )}
+          </>
         )}
       </div>
 

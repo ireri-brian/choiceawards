@@ -1311,6 +1311,46 @@ h4 { font-size: 1.25rem; }
   color: #A0522D;
 }
 
+/* Winner-mode rows (voting closed: standings confirmed, tallies hidden) */
+.leaderboard .winner-row {
+  background: linear-gradient(90deg, rgba(212, 160, 23, 0.10), transparent 70%);
+}
+
+.leaderboard .winner-row-1 td:first-child {
+  color: var(--color-accent);
+}
+
+.leaderboard .winner-row-2 td:first-child {
+  color: #8B8B8B;
+}
+
+.leaderboard .winner-row-3 td:first-child {
+  color: #A0522D;
+}
+
+.winner-pos-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.winner-pos-label-1 {
+  color: var(--color-accent, #D4A017);
+}
+
+.winner-pos-label-2 {
+  color: #64748B;
+}
+
+.winner-pos-label-3 {
+  color: #A0522D;
+}
+
 .leaderboard .nominee-cell {
   display: flex;
   align-items: center;

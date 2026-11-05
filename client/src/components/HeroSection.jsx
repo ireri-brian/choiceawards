@@ -57,7 +57,7 @@ export default function HeroSection() {
         </div>
         <div className="hero-ceremony-hall-badge">
           <span className="ceremony-pulse-dot" />
-          <span>Award Ceremony: Freedom Hall (Dates TBA) &bull; Verification In Progress</span>
+          <span>Award Ceremony: Freedom Hall &bull; 5th, 02:00 PM Onwards</span>
         </div>
         <h1>
           DeKUTSO <span className="gold-accent">Comrade Choice</span> Award
@@ -66,7 +66,7 @@ export default function HeroSection() {
           The Premier Student Recognition Platform at Dedan Kimathi University of Technology
         </p>
         <p className="hero-tagline">
-          Voting has concluded &bull; Verification ongoing &bull; Grand Ceremony at Freedom Hall
+          Voting has concluded &bull; Winners certified &bull; Grand Ceremony at Freedom Hall
         </p>
         <div className="hero-actions">
           <a

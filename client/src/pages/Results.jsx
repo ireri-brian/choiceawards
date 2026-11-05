@@ -2,8 +2,11 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import apiClient from '../api/client';
 import LeaderboardTable from '../components/LeaderboardTable';
+import WinnersPodium from '../components/WinnersPodium';
+import { useVotingStatus } from '../utils/votingDeadline';
 
 export default function Results() {
+  const { isVotingClosed } = useVotingStatus();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedSlug, setSelectedSlug] = useState('');
@@ -53,7 +56,9 @@ export default function Results() {
           <h2>Voting Results & Standings</h2>
           <hr className="gold-line" />
           <p>
-            Real-time standings and official point tallies across all categories.
+            {isVotingClosed
+              ? 'Voting has concluded. Certified winners for each category are displayed here; official point tallies remain confidential.'
+              : 'Real-time standings and official point tallies across all categories.'}
           </p>
         </div>
 
@@ -85,10 +90,22 @@ export default function Results() {
                 <div className="spinner" />
               </div>
             ) : leaderboardData ? (
-              <LeaderboardTable
-                nominees={leaderboardData.nominees || []}
-                categoryName={leaderboardData.category?.name || ''}
-              />
+              isVotingClosed ? (
+                (leaderboardData.nominees || []).length === 0 ? (
+                  <LeaderboardTable nominees={[]} categoryName={leaderboardData.category?.name || ''} />
+                ) : (
+                <WinnersPodium
+                  nominees={leaderboardData.nominees || []}
+                  isVotingClosed
+                  title={`${leaderboardData.category?.name || ''} Winner`}
+                />
+                )
+              ) : (
+                <LeaderboardTable
+                  nominees={leaderboardData.nominees || []}
+                  categoryName={leaderboardData.category?.name || ''}
+                />
+              )
             ) : (
               <div className="empty-state">
                 <p>No results available for this category.</p>

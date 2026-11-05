@@ -13,40 +13,40 @@ export default function CeremonyNoticeCard() {
                 <ShieldCheck size={14} className="inline-icon" /> Official DeKUTSO Notice
               </span>
               <span className="ceremony-live-audit-badge">
-                <span className="ceremony-pulse-dot" /> Live Vote Verification
+                <CheckCircle2 size={14} className="inline-icon" /> Results Certified
               </span>
             </div>
 
             <h2 className="ceremony-notice-title">
-              Vote Verification Ongoing &amp; Award Ceremony at{' '}
+              Results Certified &amp; Award Ceremony at{' '}
               <span className="gold-accent-text">Freedom Hall</span>
             </h2>
 
             <p className="ceremony-notice-subtitle">
-              Voting for the 2026 DeKUTSO Comrade Choice Awards has officially concluded. All cast votes and category
-              standings are currently undergoing a comprehensive verification audit by the DeKUTSO Electoral &amp; Awards Committee.
+              Voting for the 2026 DeKUTSO Comrade Choice Awards has officially concluded. All results have been
+              verified and certified by the DeKUTSO Electoral &amp; Awards Committee.
             </p>
           </div>
 
           {/* 3 Information Pillars */}
           <div className="ceremony-notice-grid">
-            {/* Card 1: Verification Ongoing */}
+            {/* Card 1: Results Certified */}
             <div className="ceremony-card ceremony-card-audit">
               <div className="ceremony-card-icon-wrap icon-gold">
                 <ShieldCheck size={28} />
               </div>
               <div className="ceremony-card-meta">
                 <span className="ceremony-card-tag">Ballot Integrity</span>
-                <span className="ceremony-card-status-badge status-verifying">In Progress</span>
+                <span className="ceremony-card-status-badge status-confirmed">Certified</span>
               </div>
-              <h3 className="ceremony-card-heading">Vote Verification Ongoing</h3>
+              <h3 className="ceremony-card-heading">Results Officially Certified</h3>
               <p className="ceremony-card-desc">
                 In strict adherence to fairness and credibility, all submitted ballots across all 26 categories
-                are being independently audited and verified to reconcile final vote tallies and eliminate discrepancies.
+                have been independently verified, and the final winners in every category are officially certified.
               </p>
               <div className="ceremony-card-highlight-bar">
                 <CheckCircle2 size={15} style={{ color: 'var(--color-primary, #1B5E20)' }} />
-                <span>Ranks preserved &bull; Final winners will be officially certified</span>
+                <span>Winners certified &bull; To be presented live at the ceremony</span>
               </div>
             </div>
 
@@ -70,23 +70,23 @@ export default function CeremonyNoticeCard() {
               </div>
             </div>
 
-            {/* Card 3: Dates Yet To Be Communicated */}
+            {/* Card 3: Date, Time & Dress Code */}
             <div className="ceremony-card ceremony-card-date">
               <div className="ceremony-card-icon-wrap icon-blue">
                 <Calendar size={28} />
               </div>
               <div className="ceremony-card-meta">
                 <span className="ceremony-card-tag">Ceremony Schedule</span>
-                <span className="ceremony-card-status-badge status-pending">Pending Announcement</span>
+                <span className="ceremony-card-status-badge status-confirmed">Date Announced</span>
               </div>
-              <h3 className="ceremony-card-heading">Dates Yet To Be Communicated</h3>
+              <h3 className="ceremony-card-heading">Annual General Meeting &amp; Awarding Ceremony</h3>
               <p className="ceremony-card-desc">
-                The official date and full program schedule for the Freedom Hall Ceremony will be announced
-                shortly once the audit and certification process has been formally concluded.
+                The DeKUTSO Annual General Meeting &amp; Comrade Choice Awards 2026 Awarding Ceremony will be held
+                on the <strong>5th</strong> at <strong>02:00 PM onwards</strong> at DeKUT Freedom Hall.
               </p>
               <div className="ceremony-card-highlight-bar date-bar">
                 <Clock size={15} style={{ color: '#0284C7' }} />
-                <span>Official communications will follow via DeKUTSO</span>
+                <span><strong>5th</strong> &bull; 02:00 PM Onwards &bull; Dress Code: Smart Casual</span>
               </div>
             </div>
           </div>

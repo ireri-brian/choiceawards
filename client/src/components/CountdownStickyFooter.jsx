@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Clock, Sparkles, ChevronDown, ChevronUp, Trophy, Lock, CheckCircle2 } from 'lucide-react';
+import { Clock, Sparkles, ChevronDown, ChevronUp, Trophy, CheckCircle2 } from 'lucide-react';
 import { VOTING_DEADLINE_ISO, isVotingClosed } from '../utils/votingDeadline';
 
 function padZero(num) {
@@ -78,8 +78,7 @@ export default function CountdownStickyFooter() {
           <div className="countdown-sticky-left">
             {timeLeft.isEnded ? (
               <div className="countdown-sticky-badge countdown-sticky-badge-closed">
-                <span className="ceremony-pulse-dot" />
-                <Lock size={13} className="inline-icon" /> Verification Ongoing
+                <CheckCircle2 size={13} className="inline-icon" /> Results Certified
               </div>
             ) : (
               <div className="countdown-sticky-badge">
@@ -98,7 +97,7 @@ export default function CountdownStickyFooter() {
               <p className="countdown-sub-title">
                 {timeLeft.isEnded ? (
                   <span>
-                    Venue: <strong>Freedom Hall</strong> &bull; <em>Dates yet to be communicated</em> &bull; Official vote verification in progress.
+                    Venue: <strong>DeKUT Freedom Hall</strong> &bull; 5th, 02:00 PM Onwards &bull; Dress Code: Smart Casual.
                   </span>
                 ) : (
                   <span>
@@ -114,7 +113,7 @@ export default function CountdownStickyFooter() {
             {timeLeft.isEnded ? (
               <div className="countdown-closed-tag">
                 <Sparkles size={14} style={{ color: 'var(--color-gold)' }} />
-                <span>Freedom Hall &bull; Dates TBA</span>
+                <span>Freedom Hall &bull; 5th, 02:00 PM</span>
               </div>
             ) : (
               <div className="countdown-digits-grid">

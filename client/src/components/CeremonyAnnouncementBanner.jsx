@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Award, MapPin, Calendar, ShieldCheck, ChevronRight, X } from 'lucide-react';
+import { MapPin, Calendar, CheckCircle2, ChevronRight, X } from 'lucide-react';
 
 export default function CeremonyAnnouncementBanner() {
   const [dismissed, setDismissed] = useState(false);
@@ -17,28 +17,28 @@ export default function CeremonyAnnouncementBanner() {
   }
 
   return (
-    <div className="ceremony-top-banner" role="region" aria-label="Official Ceremony and Verification Announcement">
+    <div className="ceremony-top-banner" role="region" aria-label="Official Ceremony Announcement">
       <div className="container ceremony-top-banner-inner">
         <div className="ceremony-top-banner-left">
           <div className="ceremony-status-pill">
-            <span className="ceremony-pulse-dot" />
-            <ShieldCheck size={14} className="ceremony-status-icon" />
-            <span>Verification Ongoing</span>
+            <CheckCircle2 size={14} className="ceremony-status-icon" />
+            <span>Results Certified</span>
           </div>
 
           <div className="ceremony-top-banner-text">
             <span className="ceremony-top-banner-headline">
-              Voting has concluded &amp; vote verification is actively ongoing.
+              DeKUTSO Annual General Meeting &amp; Comrade Choice Awards 2026 &mdash; Awarding Ceremony
             </span>
             <span className="ceremony-top-banner-details">
-              The Grand Award Ceremony will be held at{' '}
               <strong className="ceremony-highlight">
-                <MapPin size={13} className="inline-icon" /> Freedom Hall
+                <MapPin size={13} className="inline-icon" /> DeKUT Freedom Hall
               </strong>
               {' '}&bull;{' '}
               <span className="ceremony-date-notice">
-                <Calendar size={13} className="inline-icon" /> Dates are yet to be communicated
+                <Calendar size={13} className="inline-icon" /> 5th &bull; 02:00 PM Onwards
               </span>
+              {' '}&bull;{' '}
+              <span className="ceremony-date-notice">Dress Code: Smart Casual</span>
             </span>
           </div>
         </div>

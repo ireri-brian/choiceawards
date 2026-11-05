@@ -37,17 +37,16 @@ export default function Categories() {
   return (
     <div className="page">
       <div className="container">
-        {/* Verification & Freedom Hall Ribbon */}
+        {/* Certified Results & Freedom Hall Ribbon */}
         <div className="category-ceremony-strip">
           <div className="category-ceremony-strip-left">
-            <span className="ceremony-pulse-dot" />
             <ShieldCheck size={16} style={{ color: 'var(--color-primary, #1B5E20)' }} />
-            <span>Vote Verification In Progress</span>
+            <span>Results Certified</span>
           </div>
           <div className="category-ceremony-strip-right">
             <MapPin size={15} style={{ color: 'var(--color-accent, #D4A017)' }} />
             <span>
-              Award Ceremony: <strong>Freedom Hall</strong> &bull; <em>Dates yet to be communicated</em>
+              Award Ceremony: <strong>DeKUT Freedom Hall</strong> &bull; 5th, 02:00 PM Onwards &bull; Dress Code: Smart Casual
             </span>
           </div>
         </div>
