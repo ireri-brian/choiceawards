@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Lock, MapPin, ShieldCheck, Calendar, Trophy, Award } from 'lucide-react';
+import { ArrowLeft, Lock, MapPin, ShieldCheck, Calendar, Trophy, Award, ChevronLeft, ChevronRight } from 'lucide-react';
 import apiClient from '../api/client';
 import NomineeCard from '../components/NomineeCard';
 import LeaderboardTable from '../components/LeaderboardTable';
@@ -19,9 +19,18 @@ export default function CategoryDetail() {
   const [view, setView] = useState('leaderboard');
   const [votingFor, setVotingFor] = useState(null);
   const [voteSuccess, setVoteSuccess] = useState(false);
+  const [allCategories, setAllCategories] = useState(FALLBACK_CATEGORIES);
 
   useEffect(() => {
     async function fetch() {
+      // Load full category list for prev/next navigation (fallback list already in state)
+      apiClient
+        .get('/categories')
+        .then(({ data }) => {
+          if (Array.isArray(data) && data.length > 0) setAllCategories(data);
+        })
+        .catch(() => {});
+
       try {
         const { data } = await apiClient.get(`/categories/${slug}`);
         if (data) {
@@ -92,6 +101,12 @@ export default function CategoryDetail() {
   // Add position numbers (already sorted by points from backend)
   const rankedNominees = nominees.map((n, i) => ({ ...n, position: i + 1 }));
 
+  // Prev/next category for easy browsing
+  const currentIndex = allCategories.findIndex((c) => c.slug === slug);
+  const prevCategory = currentIndex > 0 ? allCategories[currentIndex - 1] : null;
+  const nextCategory =
+    currentIndex >= 0 && currentIndex < allCategories.length - 1 ? allCategories[currentIndex + 1] : null;
+
   return (
     <div className="page">
       <div className="container">
@@ -157,7 +172,7 @@ export default function CategoryDetail() {
               fontWeight: 600,
             }}
           >
-            ✓ Vote submitted! Thank you for your support.
+            Vote submitted! Thank you for your support.
           </div>
         )}
 
@@ -250,6 +265,57 @@ export default function CategoryDetail() {
               )
             )}
           </>
+        )}
+
+        {/* Prev/Next category navigation */}
+        {(prevCategory || nextCategory) && (
+          <div
+            className="category-pager"
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'stretch',
+              gap: 'var(--space-md)',
+              marginTop: 'var(--space-3xl, 3rem)',
+              paddingTop: 'var(--space-xl)',
+              borderTop: '1px solid var(--color-border, rgba(255,255,255,0.12))',
+            }}
+          >
+            {prevCategory ? (
+              <Link
+                to={`/categories/${prevCategory.slug}`}
+                className="btn btn-outline category-pager-btn"
+                style={{ justifyContent: 'flex-start', textAlign: 'left', maxWidth: '48%' }}
+              >
+                <ChevronLeft size={16} />
+                <span>
+                  <span style={{ display: 'block', fontSize: '0.7rem', opacity: 0.7, textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    Previous
+                  </span>
+                  {prevCategory.name}
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {nextCategory ? (
+              <Link
+                to={`/categories/${nextCategory.slug}`}
+                className="btn btn-outline category-pager-btn"
+                style={{ justifyContent: 'flex-end', textAlign: 'right', maxWidth: '48%' }}
+              >
+                <span>
+                  <span style={{ display: 'block', fontSize: '0.7rem', opacity: 0.7, textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    Next
+                  </span>
+                  {nextCategory.name}
+                </span>
+                <ChevronRight size={16} />
+              </Link>
+            ) : (
+              <span />
+            )}
+          </div>
         )}
       </div>
 
