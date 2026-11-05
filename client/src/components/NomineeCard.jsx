@@ -62,13 +62,13 @@ export default function NomineeCard({ nominee, onVote }) {
               : ''}
           </p>
 
-          {!isVotingClosed && (
+          {rank && (
             <div className="nominee-card-points">
               <div>
-                <span className="points-label">Points</span>
+                <span className="points-label">Position</span>
               </div>
               <span className="points-value">
-                {(nominee.total_points || 0).toLocaleString()}
+                #{rank} in category
               </span>
             </div>
           )}

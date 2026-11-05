@@ -9,6 +9,7 @@ export default function NomineeProfile() {
   const { id } = useParams();
   const { isVotingClosed } = useVotingStatus();
   const [nominee, setNominee] = useState(null);
+  const [position, setPosition] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showVoteModal, setShowVoteModal] = useState(false);
   const [voteSuccess, setVoteSuccess] = useState(false);
@@ -23,6 +24,18 @@ export default function NomineeProfile() {
       try {
         const { data } = await apiClient.get(`/nominees/${id}`);
         setNominee(data);
+
+        // Find this nominee's position within their category leaderboard
+        const slug = data?.categories?.slug;
+        if (slug) {
+          apiClient
+            .get(`/leaderboard/${slug}`)
+            .then(({ data: lb }) => {
+              const idx = (lb?.nominees || []).findIndex((n) => String(n.id) === String(id));
+              if (idx >= 0) setPosition(idx + 1);
+            })
+            .catch(() => {});
+        }
       } catch (err) {
         console.error('Failed to load nominee:', err);
       } finally {
@@ -221,15 +234,21 @@ export default function NomineeProfile() {
               <div>
                 <span className="points-num">
                   {isVotingClosed ? (
-                    <span style={{ fontSize: '1.2rem', display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--color-gold)' }}>
-                      <Lock size={16} /> Sealed
-                    </span>
+                    position ? (
+                      <span style={{ fontSize: '1.2rem', display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--color-gold)' }}>
+                        #{position} in category
+                      </span>
+                    ) : (
+                      <span style={{ fontSize: '1.2rem', display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--color-gold)' }}>
+                        <Lock size={16} /> Sealed
+                      </span>
+                    )
                   ) : (
                     (nominee.total_points || 0).toLocaleString()
                   )}
                 </span>
                 <span style={{ fontSize: '0.8rem', opacity: 0.7 }}>
-                  {isVotingClosed ? 'tallies confidential' : 'points'}
+                  {isVotingClosed ? (position ? 'final position' : 'tallies confidential') : 'points'}
                 </span>
               </div>
             </div>
